@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "LightReader",
+  "version": "1.0",
+  "description": "Transforms dark theme webpages to light theme",
+  "permissions": ["scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

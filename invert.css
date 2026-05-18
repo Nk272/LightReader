@@ -1,0 +1,18 @@
+/* ABOUTME: CSS rules to invert dark themes to light themes */
+/* ABOUTME: Double inverts media elements to preserve original colors */
+
+html {
+  filter: invert(1) hue-rotate(180deg) !important;
+  /* Add smooth transition for when toggling on/off */
+  transition: filter 0.3s ease-in-out;
+}
+
+/* Revert images, videos, iframes, and canvas to original colors */
+img, video, iframe, canvas, object, embed {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Specific fix for background images */
+.bg-image, [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
