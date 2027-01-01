@@ -96,6 +96,13 @@ async function run() {
     await popup.uncheck("#toggleCurrentPageBtn");
     await page.waitForSelector("html[data-lr-mode]", { state: "detached" });
     if (output) await page.screenshot({ path: join(output, "original.png") });
+    const [form] = await Promise.all([ctx.waitForEvent("page"), popup.click("#feedback")]);
+    await form.waitForURL("https://docs.google.com/forms/**/viewform*");
+    await form.getByRole("radio", { name: "Yes", exact: true }).click({ trial: true });
+    await form.getByRole("textbox").click({ trial: true });
+    assert.ok(await form.getByRole("textbox").isEditable());
+    assert.equal(await form.evaluate(() => document.referrer), "");
+    console.log("Feedback opened", await form.title(), "without sign-in or submission");
     assert.deepEqual(errors, []);
   } finally {
     await ctx.close();

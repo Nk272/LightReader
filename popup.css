@@ -12,25 +12,24 @@
 }
 
 * { box-sizing: border-box; }
-body, dialog {
+body {
   background: var(--paper);
   color: var(--ink);
   font: 14px/1.45 system-ui, sans-serif;
 }
 body { width: 320px; margin: 0; }
-body:has(dialog[open]) { min-height: 396px; }
 header, footer, .row { display: flex; align-items: center; justify-content: space-between; }
 header { gap: 9px; padding: 15px 18px; border-bottom: 1px solid var(--line); }
 header img { background: #fffdf9; border-radius: 50%; }
-h1, h2 { margin: 0; font-size: 18px; letter-spacing: -.5px; font-weight: 650; }
+h1 { margin: 0; font-size: 18px; letter-spacing: -.5px; font-weight: 650; }
 h1 { flex: 1; }
 main { padding: 8px 18px; }
 .row { min-height: 46px; gap: 6px; font-weight: 500; }
 .row:first-child { min-height: 54px; }
-button, input, select, textarea { font: inherit; margin: 0; color: inherit; }
+button, input, select { font: inherit; margin: 0; color: inherit; }
 button, input, select, a, .styles label { cursor: pointer; }
 :disabled { opacity: .55; cursor: default; }
-select, textarea {
+select {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 7px;
@@ -91,9 +90,4 @@ a, button {
 a:hover, button:hover { text-decoration: underline; }
 aside { margin: 9px 0; padding: 10px 12px; background: var(--fill); border-radius: 9px; font-size: 13px; }
 aside a { padding: 0; text-decoration: underline; }
-#dismiss, .close { float: right; padding: 0 0 4px 9px; font-size: 20px; line-height: 1; }
-dialog { width: 292px; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-dialog::backdrop { background: #0005; }
-dialog label { display: block; margin: 10px 0; font-size: 13px; }
-dialog select, textarea { display: block; width: 100%; margin-top: 3px; resize: none; }
-#draft { display: block; margin-top: 12px; text-align: center; border-radius: 8px; background: var(--accent); color: var(--paper); }
+#dismiss { float: right; padding: 0 0 4px 9px; font-size: 20px; line-height: 1; }

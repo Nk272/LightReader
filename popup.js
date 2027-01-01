@@ -55,17 +55,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     chrome.storage.local.set({ showUpdate: false });
   });
 
-  const dialog = document.querySelector("dialog");
-  function updateDraft() {
-    const subject = "LightReader 2.1 — " + byId("topic").value;
-    byId("draft").href = "mailto:nikunjgoyal2002@gmail.com?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(byId("message").value);
-  }
-  byId("feedback").addEventListener("click", () => {
-    updateDraft();
-    dialog.showModal();
-  });
-  dialog.addEventListener("input", updateDraft);
   byId("share").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(store);

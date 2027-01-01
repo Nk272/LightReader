@@ -42,28 +42,10 @@
     <small id="status" role="status"></small>
   </main>
   <footer>
-    <button id="feedback">Feedback</button>
+    <a id="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSdt7yFYwcH6XCMUaYlIZ-pG4WjuShRCHjth-URyqOP7ih7ipQ/viewform" target="_blank" rel="noopener noreferrer">Feedback</a>
     <a class="review" target="_blank" rel="noopener">Rate</a>
     <button id="share">Share</button>
   </footer>
-  <dialog aria-labelledby="feedbackTitle">
-    <form method="dialog">
-      <button aria-label="Close" class="close">×</button>
-      <h2 id="feedbackTitle">Send feedback</h2>
-      <label>Topic
-        <select id="topic">
-          <option>Report a broken site</option>
-          <option>Suggest a feature</option>
-          <option>General feedback</option>
-        </select>
-      </label>
-      <label>Message
-        <textarea id="message" rows="4" placeholder="What happened? Include a site name if you like."></textarea>
-      </label>
-      <small>Only what you type is included. Review and send from your email app.</small>
-      <a id="draft">Open email draft</a>
-    </form>
-  </dialog>
   <script src="popup.js"></script>
 </body>
 </html>
