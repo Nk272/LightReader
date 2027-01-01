@@ -1,0 +1,34 @@
+CHROME WEB STORE
+
+LightReader – Force Light Mode on Dark Websites
+
+Reading a long article on a dark background? Open LightReader and switch on “Convert this page.” Or enable automatic conversion so LightReader checks for a dark background when a page loads.
+
+Choose your reading style
+• Bright gives articles a near-white background and charcoal text.
+• Soft uses a gentler gray.
+• Warm adds a paper-like tint.
+
+Set automatic conversion for individual sites. You can keep it on for documentation and off for sites where you prefer the original colors. Use Alt+Shift+L (Option+Shift+L on Mac) to toggle the current page.
+
+LightReader processes colors on your device. No account or analytics. Settings stay in Chrome.
+
+If a page looks wrong, choose Feedback → Report a broken site. Tell me what you expected and include the site name if you like. You'll see an email draft before anything is sent.
+
+LAUNCH POST FOR LINKEDIN OR REDDIT
+
+I built a Chrome extension for people who keep looking for the light mode button.
+
+My first version turned some dark articles gray. When I tried making everything white, I worried about losing the borders around tables and code samples. So I tested the new version on 20 sites, including GitHub, MDN and Tailwind.
+
+LightReader 2.1 now offers Bright, Soft and Warm, plus separate settings for each site.
+
+What's one dark website you wish had a light mode? I'd like to test it.
+
+https://chromewebstore.google.com/detail/lightreader/gcofnphohffgcljifiejikcdbnbfjlad
+
+SHORT POST
+
+I built LightReader for websites that only offer dark mode. Version 2.1 adds Bright, Soft and Warm reading styles and per-site controls. Which site should I test next?
+
+https://chromewebstore.google.com/detail/lightreader/gcofnphohffgcljifiejikcdbnbfjlad
