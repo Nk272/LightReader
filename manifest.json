@@ -3,7 +3,7 @@
   "name": "LightReader – Force Light Mode on Dark Websites",
   "short_name": "LightReader",
   "version": "2.1",
-  "description": "Switch dark websites to light mode with one click or automatically. Choose Bright, Soft or Warm and save preferences per site.",
+  "description": "Switch dark websites to light mode with one click or automatically. Choose Bright, Soft or Warm.",
   "permissions": ["scripting", "storage"],
   "host_permissions": ["<all_urls>"],
   "content_scripts": [{

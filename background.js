@@ -3,7 +3,6 @@
 
 const defaults = { isAlwaysEnabled: false, preset: "bright" };
 const tabKey = id => "tab:" + id;
-const siteKey = host => "site:" + host;
 const unavailable = /Cannot access|No tab|frame.*removed|closed|extensions gallery|Missing host permission/i;
 
 function hostname(tab) {
@@ -14,14 +13,13 @@ function hostname(tab) {
 
 async function getSettings(tab) {
   const host = hostname(tab);
-  const key = siteKey(host);
-  const prefs = await chrome.storage.local.get({ ...defaults, [key]: "default" });
+  const prefs = await chrome.storage.local.get(defaults);
   const state = (await chrome.storage.session.get(tabKey(tab.id)))[tabKey(tab.id)];
   if (state && state.host !== host) await chrome.storage.session.remove(tabKey(tab.id));
   return {
     preset: prefs.preset,
     manual: state?.host === host ? state.enabled : undefined,
-    auto: prefs[key] === "default" ? prefs.isAlwaysEnabled : prefs[key] === "always"
+    auto: prefs.isAlwaysEnabled
   };
 }
 
@@ -43,13 +41,10 @@ async function applyCSSBasedOnState(tab) {
 }
 
 async function updatePreferences(request) {
-  const { action, value, host } = request;
+  const { action, value } = request;
   if (action === "alwaysToggle") {
     await chrome.storage.local.set({ isAlwaysEnabled: value });
     await chrome.storage.session.clear();
-  } else if (action === "site") {
-    if (value === "default") await chrome.storage.local.remove(siteKey(host));
-    else await chrome.storage.local.set({ [siteKey(host)]: value });
   } else {
     await chrome.storage.local.set({ preset: value });
   }
@@ -57,10 +52,6 @@ async function updatePreferences(request) {
   const tabs = await chrome.tabs.query({});
   await Promise.all(tabs.map(async tab => {
     if (hostname(tab) === null || tab.discarded) return;
-    if (action === "site") {
-      if (hostname(tab) !== host) return;
-      await chrome.storage.session.remove(tabKey(tab.id));
-    }
     try {
       await applyCSSBasedOnState(tab);
     } catch (error) {
@@ -87,7 +78,7 @@ async function handleMessage(request, sender) {
     conversions = conversions.then(countConversion);
     return conversions;
   }
-  if (["alwaysToggle", "site", "preset"].includes(request.action)) {
+  if (["alwaysToggle", "preset"].includes(request.action)) {
     await updatePreferences(request);
   }
   const tab = await chrome.tabs.get(request.tabId);

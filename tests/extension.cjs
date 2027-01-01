@@ -77,6 +77,7 @@ async function test() {
     const before = await screenshot();
     await open();
     await capture("popup");
+    assert.equal(await popup.locator("#site").count(), 0);
     assert.equal(await popup.locator("#pageName").textContent(), "127.0.0.1");
     assert.equal(await popup.locator("#toggleCurrentPageBtn").isChecked(), false);
     await popup.click("#toggleCurrentPageBtn");
@@ -111,15 +112,17 @@ async function test() {
     const second = await ctx.newPage();
     await second.goto(url);
     await second.waitForSelector("html[data-lr-mode]");
-    await popup.selectOption("#site", "never");
+    await popup.click("#toggleCurrentPageBtn");
+    await mode(null);
+    assert.equal(await second.locator("html").getAttribute("data-lr-mode"), "bright");
+    await popup.uncheck("#alwaysToggleSwitch");
     await mode(null);
     await second.waitForSelector("html[data-lr-mode]", { state: "detached" });
     await second.close();
     await page.reload();
     await page.waitForTimeout(300);
     assert.equal(await page.locator("[data-lr-mode]").count(), 0);
-    await popup.uncheck("#alwaysToggleSwitch");
-    await popup.selectOption("#site", "always");
+    await popup.check("#alwaysToggleSwitch");
     await mode("bright");
     await page.evaluate(() => document.body.className = "light");
     await mode(null);
@@ -130,7 +133,7 @@ async function test() {
       await mode("bright");
       assert.deepEqual(pixel(await screenshot(), 500, 300), paper);
     }
-    await popup.selectOption("#site", "default");
+    await popup.uncheck("#alwaysToggleSwitch");
     await mode(null);
     assert.equal((await prefs())["site:127.0.0.1"], undefined);
     await popup.check("#alwaysToggleSwitch");
@@ -174,9 +177,9 @@ async function test() {
     await page.goto("chrome://version/");
     await open();
     assert.equal(await popup.locator("#toggleCurrentPageBtn").isDisabled(), true);
-    assert.equal(await popup.locator("#site").isDisabled(), true);
+    assert.equal(await popup.locator("#site").count(), 0);
     assert.deepEqual(errors, []);
-    console.log("Popup, rendering, site settings, dynamic themes and outreach passed");
+    console.log("Popup, rendering, tab isolation, dynamic themes and outreach passed");
   } finally {
     await ctx.close();
   }

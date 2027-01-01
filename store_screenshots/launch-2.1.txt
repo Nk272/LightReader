@@ -9,7 +9,7 @@ Choose your reading style
 • Soft uses a gentler gray.
 • Warm adds a paper-like tint.
 
-Set automatic conversion for individual sites. You can keep it on for documentation and off for sites where you prefer the original colors. Use Alt+Shift+L (Option+Shift+L on Mac) to toggle the current page.
+Use Alt+Shift+L (Option+Shift+L on Mac) to toggle the current page without affecting other tabs.
 
 LightReader processes colors on your device. No account or analytics. Settings stay in Chrome.
 
@@ -21,7 +21,7 @@ I built a Chrome extension for people who keep looking for the light mode button
 
 My first version turned some dark articles gray. When I tried making everything white, I worried about losing the borders around tables and code samples. So I tested the new version on 20 sites, including GitHub, MDN and Tailwind.
 
-LightReader 2.1 now offers Bright, Soft and Warm, plus separate settings for each site.
+LightReader 2.1 now offers Bright, Soft and Warm, plus a keyboard shortcut to toggle the current page.
 
 What's one dark website you wish had a light mode? I'd like to test it.
 
@@ -29,6 +29,6 @@ https://chromewebstore.google.com/detail/lightreader/gcofnphohffgcljifiejikcdbnb
 
 SHORT POST
 
-I built LightReader for websites that only offer dark mode. Version 2.1 adds Bright, Soft and Warm reading styles and per-site controls. Which site should I test next?
+I built LightReader for websites that only offer dark mode. Version 2.1 adds Bright, Soft and Warm reading styles. Which site should I test next?
 
 https://chromewebstore.google.com/detail/lightreader/gcofnphohffgcljifiejikcdbnbfjlad
