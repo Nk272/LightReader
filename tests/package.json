@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node extension.cjs",
+    "test:sites": "node sites.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "pngjs": "7.0.0"
+  }
+}
