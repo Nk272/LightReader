@@ -93,23 +93,30 @@
 <body>
   <div class="container">
     <h1>LightReader Privacy Policy</h1>
-    <p class="last-updated">Last updated: July 19, 2026</p>
+    <p class="last-updated">Last updated January 1, 2027</p>
 
     <div class="highlight">
-      LightReader does not collect, transmit, or share any personal data. All data stays on your device.
+      LightReader processes page colors on your device. It has no analytics or tracking and sends no browsing data to the developer.
     </div>
 
     <h2>What Data We Store</h2>
-    <p>LightReader stores a single user preference locally on your device using Chrome's storage API:</p>
+    <p>LightReader uses Chrome’s local storage for the following settings.</p>
     <ul>
-      <li><strong>Always Convert setting</strong> &mdash; a boolean value indicating whether automatic dark-to-light conversion is enabled.</li>
+      <li>Automatic conversion, reading style and popup theme.</li>
+      <li>Site names for which you explicitly choose an exception. Select “Use global setting” to remove an exception.</li>
+      <li>A counter that stops at five converted pages, plus flags for the update and review prompts.</li>
+      <li>Manual overrides keep a tab ID, site name and on/off state in session storage until the tab closes or the override resets.</li>
     </ul>
-    <p>This data never leaves your browser and is not transmitted to any server.</p>
+    <p>These settings stay in your browser. Removing LightReader removes its stored settings.</p>
+
+    <h2>Optional Feedback</h2>
+    <p>Feedback opens an email draft containing the topic and message you enter. LightReader never attaches the current URL or a screenshot. If you send the draft, the developer receives your email address and message to respond to feedback or investigate a problem. You can request deletion by email.</p>
+    <p>Rate opens the Chrome Web Store, where Google handles reviews. Share copies the public store link to your clipboard.</p>
 
     <h2>What Data We Do Not Collect</h2>
     <ul>
-      <li>No personal information</li>
-      <li>No browsing history</li>
+      <li>No automatic collection of contact information</li>
+      <li>No browsing history log</li>
       <li>No analytics or tracking</li>
       <li>No cookies</li>
       <li>No data shared with third parties</li>
@@ -118,7 +125,7 @@
     <h2>Permissions Used</h2>
     <ul>
       <li><strong>Scripting</strong> &mdash; to inject a CSS stylesheet that converts dark pages to light, and to detect dark backgrounds.</li>
-      <li><strong>Storage</strong> &mdash; to save your "Always Convert" preference locally.</li>
+      <li><strong>Storage</strong> &mdash; to keep preferences and prompt state on your device.</li>
       <li><strong>Host permissions (all URLs)</strong> &mdash; to apply the color conversion on any website you visit.</li>
     </ul>
 

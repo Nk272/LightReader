@@ -1,18 +1,34 @@
-/* ABOUTME: CSS rules to invert dark themes to light themes */
-/* ABOUTME: Double inverts media elements to preserve original colors */
+/* ABOUTME: Invert the page while retaining the original hues and media. */
+/* ABOUTME: Paper and ink colors below are inputs to the root filter. */
 
-html {
-  filter: invert(1) hue-rotate(180deg) !important;
-  /* Add smooth transition for when toggling on/off */
-  transition: filter 0.3s ease-in-out;
+html[data-lr-mode] {
+  filter: invert(1) !important;
 }
 
-/* Revert images, videos, iframes, and canvas to original colors */
-img, video, iframe, canvas, object, embed {
-  filter: invert(1) hue-rotate(180deg) !important;
+html[data-lr-mode] :is(img, video, iframe, canvas, object, embed, svg[role="img"],
+    .bg-image:empty, [style*="background-image"]:empty) {
+  filter: invert(1) !important;
 }
 
-/* Specific fix for background images */
-.bg-image, [style*="background-image"] {
-  filter: invert(1) hue-rotate(180deg) !important;
+/* Hue rotation clips saturated pixels, so keep it outside the media path. */
+html[data-lr-mode] :is(a, button, pre, code, svg):not(:is(a, button, pre, code, svg) *):not(:has(
+    img, video, svg[role="img"], canvas, iframe, object, embed, .bg-image, [style*="background-image"])) {
+  filter: hue-rotate(180deg);
+}
+
+html[data-lr-mode] :is(p, li) > a[href]:not(:has(*)):not(pre *, code *) {
+  filter: hue-rotate(180deg) brightness(1.2);
+}
+
+html[data-lr-mode="bright"] { --lr-paper: #070604; }
+html[data-lr-mode="soft"] { --lr-paper: #1a1815; }
+html[data-lr-mode="warm"] { --lr-paper: #030a10; }
+
+html[data-lr-mode][data-lr-paper],
+html[data-lr-mode] [data-lr-paper] {
+  background-color: var(--lr-paper) !important;
+}
+
+html[data-lr-mode][data-lr-ink], html[data-lr-mode] [data-lr-ink] {
+  color: #c8c6bd !important;
 }
